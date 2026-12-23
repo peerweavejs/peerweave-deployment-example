@@ -70,3 +70,12 @@ browser cases and the built app smoke, with the coverage values above unchanged.
 and both Docker deployment checks passed. With Gyral's development checks forced on, no view
 rendered differently when skipped. Built JavaScript and CSS grew by 842 bytes gzipped. See the
 [completed plan](exec-plans/completed/005-gyral-0.3.8.md).
+
+## Relay departure fix (2026-12-23)
+
+The relay discards signals that cross a peer's departure instead of rejecting them. Lint, repository
+checks, build, types, all 43 unit/model/request cases, all 18 browser cases, the built app smoke,
+the image build and both Docker deployment checks passed. The WebKit layout case ran in Playwright's
+container because the host lacked its libraries. The Docker checks ran one at a time from a copy
+with normal file modes: files checked out as `600` cannot be read by the non-root containers. Remote
+CI has not run. See the [completed plan](exec-plans/completed/006-relay-peer-departure.md).

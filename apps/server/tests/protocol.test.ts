@@ -93,3 +93,61 @@ it("pairs authorized clients and forwards only their current-session frames", as
     await server.close();
   }
 });
+
+it("discards signals that cross a peer's departure but still rejects sessions never held", async () => {
+  const server = await createSignalingServer({
+    port: 0,
+    roomMembers: { hello: ["alice"] },
+    allowedOrigins: [origin],
+  });
+  const clients: WebSocket[] = [];
+  const observe = async () => {
+    const socket = await connect(server.url);
+    clients.push(socket);
+    const frames: { kind: string; sessionId?: string; code?: string }[] = [];
+    socket.on("message", (data) => frames.push(JSON.parse(String(data))));
+    const next = async (kind: string) => {
+      await expect.poll(() => frames.some((frame) => frame.kind === kind)).toBe(true);
+      return frames.find((frame) => frame.kind === kind);
+    };
+    const send = (value: unknown) => socket.send(JSON.stringify(value));
+    return { socket, frames, next, send };
+  };
+  try {
+    const a = await observe(),
+      b = await observe(),
+      c = await observe();
+    a.send({ kind: "join", room: "hello" });
+    await a.next("waiting");
+    b.send({ kind: "join", room: "hello" });
+    const original = (await a.next("ready"))?.sessionId;
+    b.socket.close();
+    await a.next("peer-left");
+    // To the relay these are frames already in flight when the peer left, before and after re-pairing.
+    a.frames.length = 0;
+    a.send({ kind: "signal", sessionId: original, payload: "late-while-waiting" });
+    c.send({ kind: "join", room: "hello" });
+    const current = (await a.next("ready"))?.sessionId;
+    expect(current).not.toBe(original);
+    a.send({ kind: "signal", sessionId: original, payload: "late-after-pairing" });
+    a.send({ kind: "signal", sessionId: current, payload: "current" });
+    await c.next("signal");
+    expect(c.frames.filter((frame) => frame.kind === "signal")).toEqual([
+      { kind: "signal", sessionId: current, payload: "current" },
+    ]);
+    a.send({ kind: "signal", sessionId: "never-issued", payload: "bogus" });
+    a.send(null);
+    // Replies are ordered: once the invalid frame is answered, every earlier rejection is visible.
+    await expect.poll(() => a.frames).toContainEqual({ kind: "error", code: "INVALID_MESSAGE" });
+    expect(a.frames.filter((frame) => frame.kind === "error")).toEqual([
+      { kind: "error", code: "SESSION_MISMATCH" },
+      { kind: "error", code: "INVALID_MESSAGE" },
+    ]);
+    // Another member's retired session is not this member's history.
+    c.send({ kind: "signal", sessionId: original, payload: "foreign" });
+    expect(await c.next("error")).toEqual({ kind: "error", code: "SESSION_MISMATCH" });
+  } finally {
+    for (const socket of clients) socket.terminate();
+    await server.close();
+  }
+});

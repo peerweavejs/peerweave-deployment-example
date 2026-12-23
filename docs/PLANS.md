@@ -1,6 +1,7 @@
 # Plans
 
-No active implementation remains. The [Gyral 0.3.8 upgrade](exec-plans/completed/005-gyral-0.3.8.md)
+No active implementation remains. The [relay departure fix](exec-plans/completed/006-relay-peer-departure.md)
+records the late-signal race and its evidence. The [Gyral 0.3.8 upgrade](exec-plans/completed/005-gyral-0.3.8.md)
 records the pin, the API migration and the render-skipping review; the
 [Gyral 0.3.7 upgrade](exec-plans/completed/004-gyral-0.3.7.md) records the one before. The [browser regression ownership plan](exec-plans/completed/003-browser-regressions.md)
 records the richer UI's single ownership and preserved assertions. The [active directory](exec-plans/active/README.md)
