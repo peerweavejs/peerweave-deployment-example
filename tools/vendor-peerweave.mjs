@@ -55,7 +55,8 @@ try {
     cpSync(join(scratch, entry.archive), join(destination, entry.archive));
   const webManifestPath = join(root, "apps/web/package.json");
   const webManifest = JSON.parse(readFileSync(webManifestPath, "utf8"));
-  for (const entry of packages) webManifest.dependencies[entry.name] = entry.version;
+  for (const entry of packages)
+    webManifest.dependencies[entry.name] = `file:../../vendor/peerweave/${entry.archive}`;
   writeFileSync(webManifestPath, `${JSON.stringify(webManifest, null, 2)}\n`);
   const workspacePath = join(root, "pnpm-workspace.yaml");
   const workspace = readFileSync(workspacePath, "utf8").split("\noverrides:\n")[0];

@@ -81,10 +81,15 @@ assert.equal(
   "Web typing must use installed package declarations",
 );
 for (const entry of provenance.packages) {
+  assert.ok(
+    entry.archive.endsWith(`-${entry.version}.tgz`),
+    `Archive/provenance version mismatch: ${entry.name}`,
+  );
+  // Dependabot downloads only the archives a package.json names, and needs them to update the lockfile.
   assert.equal(
     webManifest.dependencies[entry.name],
-    entry.version,
-    `Web dependency/provenance version mismatch: ${entry.name}`,
+    `file:../../vendor/peerweave/${entry.archive}`,
+    `Web dependency/provenance archive mismatch: ${entry.name}`,
   );
   assert.ok(
     readFileSync(join(root, "pnpm-workspace.yaml"), "utf8").includes(

@@ -5,10 +5,10 @@
   "type": "module",
   "dependencies": {
     "@gyral/core": "0.3.10",
-    "@peerweave/call": "0.1.0",
-    "@peerweave/media": "0.1.0",
-    "@peerweave/peer": "0.1.0",
-    "@peerweave/signaling-websocket": "0.1.0"
+    "@peerweave/call": "file:../../vendor/peerweave/peerweave-call-0.1.0.tgz",
+    "@peerweave/media": "file:../../vendor/peerweave/peerweave-media-0.1.0.tgz",
+    "@peerweave/peer": "file:../../vendor/peerweave/peerweave-peer-0.1.0.tgz",
+    "@peerweave/signaling-websocket": "file:../../vendor/peerweave/peerweave-signaling-websocket-0.1.0.tgz"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",

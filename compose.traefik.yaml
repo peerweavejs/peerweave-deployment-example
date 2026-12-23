@@ -1,10 +1,8 @@
 name: peerweave-edge
 
-x-traefik-image: &traefik-image traefik:v3@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09
-
 services:
   acme-init:
-    image: *traefik-image
+    image: traefik:v3@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09
     user: "0:0"
     network_mode: none
     read_only: true
@@ -57,7 +55,7 @@ services:
         max-file: "3"
 
   traefik:
-    image: *traefik-image
+    image: traefik:v3@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09
     user: "65532:65532"
     restart: unless-stopped
     init: true

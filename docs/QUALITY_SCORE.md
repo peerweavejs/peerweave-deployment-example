@@ -86,3 +86,17 @@ CI has not run. See the [completed plan](exec-plans/completed/006-relay-peer-dep
 18 browser cases, the built app smoke, the image build and both Docker deployment checks passed with
 coverage unchanged. No test, assertion or deadline changed. The WebKit layout case again ran in
 Playwright's container. See the [completed plan](exec-plans/completed/007-dependency-refresh.md).
+
+## Automated updates and session limit (2026-12-23)
+
+Dependabot now proposes weekly npm, Docker, Compose and GitHub Actions updates. That required
+two changes:
+
+- `apps/web/package.json` names the vendored archives. Dependabot downloads only archives named
+  there, and in a simulated run its lockfile update failed without them.
+- Dockerfile pins sit directly on `FROM` lines, and Traefik's pin is written on both services
+  instead of behind a YAML anchor, because Dependabot cannot reliably rewrite the other forms.
+
+The relay's memory of 64 past sessions per member has its own case, which fails for limits of 63 or
+65. All 44 unit/model/request cases, 17 browser cases, the built app smoke, the image build and both
+Docker deployment checks passed. The WebKit layout case was left to CI.
