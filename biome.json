@@ -1,17 +1,33 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!pnpm-lock.yaml", "!vendor", "!docs/references/openai-harness-engineer.md"]
+    "includes": [
+      "**",
+      "!pnpm-lock.yaml",
+      "!vendor",
+      "!docs/references/openai-harness-engineer.md",
+      "!deploy/traefik/dynamic/turn.yaml"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 100
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": false
+    }
   },
   "javascript": {
     "formatter": {

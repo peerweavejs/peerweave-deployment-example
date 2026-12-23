@@ -1669,11 +1669,12 @@
 @layer states {
   /* The thread per phase */
   main:is(
-    [data-phase="active"],
-    [data-phase="recovering"],
-    [data-phase="sending"],
-    [data-phase="complete"]
-  ) .thread-live {
+      [data-phase="active"],
+      [data-phase="recovering"],
+      [data-phase="sending"],
+      [data-phase="complete"]
+    )
+    .thread-live {
     stroke-dasharray: 100 0;
   }
   main:is([data-phase="ready"], [data-phase="offered"], [data-phase="ringing"]) .thread-live {

@@ -1,31 +1,31 @@
 {
   "source": "https://github.com/peerweavejs/peerweave",
-  "revision": "d3ac8713c2ff3a1c5851ee5f8b0f79d8535f8d42",
+  "revision": "1cae95b48c08307c810180e2a149915e26fae0b0",
   "packageSourcesClean": true,
   "packages": [
     {
       "name": "@peerweave/peer",
       "version": "0.1.0",
       "archive": "peerweave-peer-0.1.0.tgz",
-      "sha256": "5e0bca8c3ba00e52fccac332032bcbe21cdd4d434a86f4db78e76fdee12c074c"
+      "sha256": "980da26eb2ab594a78c6199c85729e30720daf0ee975b1383daba801fde96c9d"
     },
     {
       "name": "@peerweave/media",
       "version": "0.1.0",
       "archive": "peerweave-media-0.1.0.tgz",
-      "sha256": "d62fdf851d26d303cedef04b29e9cb5d64531d634bb0e00407a6bd3578bae1be"
+      "sha256": "db86cceefc916e3e864c21f44d1c51814ecfd746b4eb52a644850910e40c07f3"
     },
     {
       "name": "@peerweave/call",
       "version": "0.1.0",
       "archive": "peerweave-call-0.1.0.tgz",
-      "sha256": "a43ec11970c5e0f1968fefccd179b87f058f1ed26da88c47c130af6d8eb00d58"
+      "sha256": "661c8cf2535e41966c115f1abbd4f8713efe7328f846941af08d9ba1cab9555f"
     },
     {
       "name": "@peerweave/signaling-websocket",
       "version": "0.1.0",
       "archive": "peerweave-signaling-websocket-0.1.0.tgz",
-      "sha256": "011291aca2ecc60262a0a54311641642f4059bde0149772b5726f337f6afbc76"
+      "sha256": "411c4eb12410e90d109df8d983b8d9630182073e4c22537ee05fe5249267d130"
     }
   ]
 }

@@ -2,6 +2,14 @@ import { createHmac, randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage } from "node:http";
 import { WebSocket, WebSocketServer } from "ws";
 import { issueTurnCredentials } from "./turn-credentials.mjs";
+
+const maxRetiredSessions = 64;
+interface Member {
+  room: string;
+  sessionId: string | null;
+  /** Sessions this member held until its peer left; frames for them may still be in flight. */
+  retired: Set<string>;
+}
 export interface ServerOptions {
   port?: number;
   host?: string;
@@ -130,11 +138,20 @@ export async function createSignalingServer(options: ServerOptions = {}) {
   });
   const sockets = new WebSocketServer({ noServer: true, maxPayload: 65536 });
   const rooms = new Map<string, WebSocket[]>();
-  const membership = new Map<WebSocket, { room: string; sessionId: string | null }>();
+  const membership = new Map<WebSocket, Member>();
   const send = (socket: WebSocket, value: unknown) => {
     if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(value));
   };
   const reject = (socket: WebSocket, code: string) => send(socket, { kind: "error", code });
+  const retire = (member: Member) => {
+    if (!member.sessionId) return;
+    member.retired.add(member.sessionId);
+    member.sessionId = null;
+    if (member.retired.size > maxRetiredSessions) {
+      const oldest = member.retired.values().next().value;
+      if (oldest !== undefined) member.retired.delete(oldest);
+    }
+  };
   const remove = (socket: WebSocket) => {
     const member = membership.get(socket);
     if (!member) return;
@@ -145,7 +162,7 @@ export async function createSignalingServer(options: ServerOptions = {}) {
       rooms.set(member.room, remaining);
       for (const other of remaining) {
         const record = membership.get(other);
-        if (record) record.sessionId = null;
+        if (record) retire(record);
         send(other, { kind: "peer-left" });
       }
     }
@@ -216,7 +233,7 @@ export async function createSignalingServer(options: ServerOptions = {}) {
         }
         members.push(socket);
         rooms.set(message.room, members);
-        membership.set(socket, { room: message.room, sessionId: null });
+        membership.set(socket, { room: message.room, sessionId: null, retired: new Set() });
         if (members.length === 1) {
           send(socket, { kind: "waiting" });
           return;
@@ -229,6 +246,14 @@ export async function createSignalingServer(options: ServerOptions = {}) {
         }
       } else if (message.kind === "signal") {
         const member = membership.get(socket);
+        // The sender could not yet know its peer had left; discard the frame, keep the connection.
+        if (
+          "sessionId" in message &&
+          typeof message.sessionId === "string" &&
+          "payload" in message &&
+          member?.retired.has(message.sessionId)
+        )
+          return;
         if (
           !member?.sessionId ||
           !("sessionId" in message) ||

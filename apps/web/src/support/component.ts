@@ -5,8 +5,7 @@ import { type CallMood, callMood, chat, moodCopy, reportDialog, stage } from "..
 import { EXAMPLE_ROOM_PATTERN, footer, help, hero, navigation, weave } from "../shared/shell.js";
 import { type InviteAction, supportGuide } from "./controller.js";
 export type SupportMsg =
-  | CallMsg
-  | { readonly _tag: "SupportAction"; readonly action: InviteAction };
+  CallMsg | { readonly _tag: "SupportAction"; readonly action: InviteAction };
 export const supportActions = defineDriver<InviteAction, void, string>("example-action");
 /** Like a call's mood, but ringing while an invitation waits for an answer. */
 export function supportMood(view: CallView): CallMood {
