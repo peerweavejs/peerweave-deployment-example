@@ -79,3 +79,10 @@ the image build and both Docker deployment checks passed. The WebKit layout case
 container because the host lacked its libraries. The Docker checks ran one at a time from a copy
 with normal file modes: files checked out as `600` cannot be read by the non-root containers. Remote
 CI has not run. See the [completed plan](exec-plans/completed/006-relay-peer-departure.md).
+
+## Dependency refresh (2026-12-23)
+
+`pnpm audit` went from three advisories, one critical, to none. All 43 unit/model/request cases, all
+18 browser cases, the built app smoke, the image build and both Docker deployment checks passed with
+coverage unchanged. No test, assertion or deadline changed. The WebKit layout case again ran in
+Playwright's container. See the [completed plan](exec-plans/completed/007-dependency-refresh.md).

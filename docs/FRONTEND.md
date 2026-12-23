@@ -1,6 +1,6 @@
 # Frontend
 
-Gyral 0.3.8 owns pure views/models. Controllers/drivers own signaling, capture, streams, native
+Gyral 0.3.10 owns pure views/models. Controllers/drivers own signaling, capture, streams, native
 channels and object URLs. Use installed Peerweave package exports, semantic native controls,
 accessible feedback and the existing layered CSS. Retain font license files.
 

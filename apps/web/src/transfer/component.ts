@@ -21,13 +21,7 @@ export type TransferMsg =
   | { readonly _tag: "Action"; readonly action: TransferAction }
   | { readonly _tag: "Failed"; readonly error: string };
 export type TransferMood =
-  | "idle"
-  | "lobby"
-  | "ready"
-  | "offered"
-  | "sending"
-  | "complete"
-  | "failed";
+  "idle" | "lobby" | "ready" | "offered" | "sending" | "complete" | "failed";
 /** The page's mood, as `main[data-phase]`: it picks the hue and the thread's motion. */
 export function transferMood(view: TransferView): TransferMood {
   if (view.phase === "failed") return "failed";
