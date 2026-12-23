@@ -1,4 +1,6 @@
 import { html, type TemplateResult } from "@gyral/core";
+import mark from "../icons/favicon.svg";
+
 export const ROOM_PATTERN = "[A-Za-z0-9_\\-]{1,64}";
 export const EXAMPLE_ROOM_PATTERN = "[A-Za-z0-9_\\-]{1,48}";
 const pages = [
@@ -11,7 +13,7 @@ export type Page = (typeof pages)[number][0];
 export const navigation = (current: Page) => html`
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="masthead">
-    <a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22 C 10 4, 22 28, 29 10"/><path d="M3 10 C 10 28, 22 4, 29 22"/></svg>Peerweave <small>Examples</small></a>
+    <a class="brand" href="/" translate="no"><img class="mark" src=${mark} alt="" width="28" height="28"/>Peerweave <small>Examples</small></a>
     <nav aria-label="Examples"><ul>${pages.map(
       ([page, href, label]) =>
         html`<li><a href=${href} aria-current=${page === current ? "page" : undefined}>${label}</a></li>`,

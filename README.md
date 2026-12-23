@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+  <img src="docs/brand/logo-light.svg" alt="Peerweave" width="340">
+</picture>
+
 # Peerweave Deployment Example
 
 [![CI](https://github.com/peerweavejs/peerweave-deployment-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/peerweavejs/peerweave-deployment-example/actions/workflows/ci.yml)

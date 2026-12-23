@@ -39,12 +39,12 @@
 @property --hue {
   syntax: "<number>";
   inherits: true;
-  initial-value: 265;
+  initial-value: 264;
 }
 @property --chroma {
   syntax: "<number>";
   inherits: true;
-  initial-value: 0.12;
+  initial-value: 0.19;
 }
 @property --level {
   syntax: "<number>";
@@ -100,8 +100,11 @@
 @layer tokens {
   :root {
     color-scheme: light dark;
-    --hue: 265;
-    --chroma: 0.12;
+    /* Idle is the brand's signal blue. */
+    --hue: 264;
+    --chroma: 0.19;
+    /* The second accent sits 50 degrees on, but stops at blue so it never turns violet. */
+    --hue-2: min(var(--hue) + 50, 230);
     --ground: light-dark(oklch(96.5% 0.012 var(--hue)), oklch(14% 0.028 var(--hue)));
     --surface: light-dark(oklch(99.5% 0.004 var(--hue) / 0.76), oklch(20% 0.03 var(--hue) / 0.64));
     --surface-solid: light-dark(oklch(99.5% 0.004 var(--hue)), oklch(20% 0.03 var(--hue)));
@@ -113,8 +116,8 @@
       oklch(80% var(--chroma) var(--hue))
     );
     --accent-2: light-dark(
-      oklch(47% calc(var(--chroma) * 1.1) calc(var(--hue) + 50)),
-      oklch(77% calc(var(--chroma) * 1.1) calc(var(--hue) + 50))
+      oklch(47% calc(var(--chroma) * 1.1) var(--hue-2)),
+      oklch(77% calc(var(--chroma) * 1.1) var(--hue-2))
     );
     --on-accent: light-dark(oklch(99% 0.01 var(--hue)), oklch(17% 0.04 var(--hue)));
     --danger: light-dark(oklch(50% 0.2 25), oklch(71% 0.18 25));
@@ -144,7 +147,7 @@
 
   /* The phase picks the hue. */
   :root:has(main:is([data-phase="lobby"], [data-phase="offered"], [data-phase="ringing"])) {
-    --hue: 295;
+    --hue: 240;
     --chroma: 0.14;
   }
   :root:has(main[data-phase="ready"]) {
@@ -434,15 +437,6 @@
   .mark {
     inline-size: 1.75rem;
     block-size: 1.75rem;
-    fill: none;
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    & path:first-child {
-      stroke: var(--accent);
-    }
-    & path:last-child {
-      stroke: var(--accent-2);
-    }
   }
   .masthead nav a {
     display: inline-flex;

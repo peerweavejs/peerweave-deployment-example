@@ -68,6 +68,24 @@ try {
     b = await context.newPage();
   const errors = [];
   for (const page of [a, b]) page.on("pageerror", (error) => errors.push(error.message));
+  for (const path of ["/", "/media/", "/support/", "/transfer/"]) {
+    await a.goto(new URL(path, origin).href);
+    const icons = await a.evaluate(async () => {
+      const found = [];
+      for (const link of document.querySelectorAll(
+        'link[rel="icon"], link[rel="apple-touch-icon"]',
+      )) {
+        const response = await fetch(link.href);
+        found.push(`${link.rel} ${response.status} ${response.headers.get("content-type")}`);
+      }
+      return found;
+    });
+    assert.deepEqual(
+      icons,
+      ["icon 200 image/svg+xml", "apple-touch-icon 200 image/png"],
+      `${path}: page icons`,
+    );
+  }
   for (const path of ["/", "/support/", "/transfer/"]) {
     await a.goto(new URL(path, origin).href);
     const ice = [],
