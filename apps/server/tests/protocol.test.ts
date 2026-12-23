@@ -151,3 +151,51 @@ it("discards signals that cross a peer's departure but still rejects sessions ne
     await server.close();
   }
 });
+
+it("remembers only the 64 most recent sessions a member held", async () => {
+  const server = await createSignalingServer({
+    port: 0,
+    roomMembers: { hello: ["alice"] },
+    allowedOrigins: [origin],
+  });
+  const a = await connect(server.url);
+  const frames: unknown[] = [];
+  const arrival = (kind: string) =>
+    new Promise<{ sessionId?: string }>((resolve) => {
+      a.on("message", function listen(data) {
+        const frame = JSON.parse(String(data));
+        if (frame.kind !== kind) return;
+        a.off("message", listen);
+        resolve(frame);
+      });
+    });
+  const signal = (sessionId: string | undefined) =>
+    a.send(JSON.stringify({ kind: "signal", sessionId, payload: "late" }));
+  try {
+    expect(await reply(a, { kind: "join", room: "hello" })).toEqual({ kind: "waiting" });
+    const sessions: (string | undefined)[] = [];
+    for (let departure = 0; departure < 65; departure++) {
+      const partner = await connect(server.url);
+      const ready = arrival("ready"),
+        left = arrival("peer-left");
+      partner.send(JSON.stringify({ kind: "join", room: "hello" }));
+      sessions.push((await ready).sessionId);
+      partner.close();
+      await left;
+    }
+    const [oldest, ...remembered] = sessions;
+    a.on("message", (data) => frames.push(JSON.parse(String(data))));
+    for (const sessionId of remembered) signal(sessionId);
+    a.send("{");
+    signal(oldest);
+    // Replies are ordered: silence before the malformed frame shows the other 64 were discarded.
+    await expect.poll(() => frames).toContainEqual({ kind: "error", code: "SESSION_MISMATCH" });
+    expect(frames).toEqual([
+      { kind: "error", code: "INVALID_MESSAGE" },
+      { kind: "error", code: "SESSION_MISMATCH" },
+    ]);
+  } finally {
+    a.terminate();
+    await server.close();
+  }
+});
