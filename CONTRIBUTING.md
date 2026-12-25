@@ -9,7 +9,7 @@ through [SECURITY.md](SECURITY.md).
 This repo owns authentication, room policy, ICE credential issuance, its web application, images,
 Traefik/Coturn configuration and operations. Library/API/negotiation changes belong in
 [Peerweave](https://github.com/peerweavejs/peerweave). Do not import a sibling checkout to work around
-a missing package API; discuss the framework change, then update its reviewed artifacts here.
+a missing package API; discuss the framework change, then update to the npm release that has it.
 
 ## Development
 
@@ -45,9 +45,9 @@ Describe the concrete problem and resulting behavior; include the test commands/
 configuration, migration or operational risks. Keep unrelated refactors separate. Conventional
 subjects (`fix:`, `feat:`, `docs:`, `test:`) make the history easier to navigate.
 
-For dependency/artifact updates, preserve the checksum/source manifest and lockfile. Never publish
-TURN secrets, password hashes, TLS keys, production policy or real user data in commits, logs,
-screenshots, issue reports or CI artifacts. Keep Compose image-only and health checks bounded.
+For dependency updates, keep exact versions and commit the lockfile. Never publish TURN secrets,
+password hashes, TLS keys, production policy or real user data in commits, logs, screenshots, issue
+reports or CI artifacts. Keep Compose image-only and health checks bounded.
 
 No CLA or signed-off-by requirement is currently configured. Contributions are licensed under
 [MIT](LICENSE); preserve third-party notices and font licenses. Maintainers review contributions,

@@ -181,12 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@peerweave/peer': file:vendor/peerweave/peerweave-peer-0.1.0.tgz
-  '@peerweave/media': file:vendor/peerweave/peerweave-media-0.1.0.tgz
-  '@peerweave/call': file:vendor/peerweave/peerweave-call-0.1.0.tgz
-  '@peerweave/signaling-websocket': file:vendor/peerweave/peerweave-signaling-websocket-0.1.0.tgz
-
 importers:
 
   .:
@@ -232,17 +226,17 @@ importers:
         specifier: 0.3.10
         version: 0.3.10(parse5@8.1.1)(vite@8.4.4(@types/node@26.6.12))
       '@peerweave/call':
-        specifier: file:../../vendor/peerweave/peerweave-call-0.1.0.tgz
-        version: file:vendor/peerweave/peerweave-call-0.1.0.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@peerweave/media':
-        specifier: file:../../vendor/peerweave/peerweave-media-0.1.0.tgz
-        version: file:vendor/peerweave/peerweave-media-0.1.0.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@peerweave/peer':
-        specifier: file:../../vendor/peerweave/peerweave-peer-0.1.0.tgz
-        version: file:vendor/peerweave/peerweave-peer-0.1.0.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@peerweave/signaling-websocket':
-        specifier: file:../../vendor/peerweave/peerweave-signaling-websocket-0.1.0.tgz
-        version: file:vendor/peerweave/peerweave-signaling-websocket-0.1.0.tgz
+        specifier: 0.1.0
+        version: 0.1.0
     devDependencies:
       '@gyral/testing':
         specifier: 0.3.10
@@ -386,21 +380,17 @@ packages:
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
 
-  '@peerweave/call@file:vendor/peerweave/peerweave-call-0.1.0.tgz':
-    resolution: {integrity: sha512-pCADyykB6bOfcYQbMSfUNH1/KnBKDh9ec7wYRpl8IErGPoDEwWco4753wnyj2c6acjHHE5pyIGgRTrvfSqcZHg==, tarball: file:vendor/peerweave/peerweave-call-0.1.0.tgz}
-    version: 0.1.0
+  '@peerweave/call@0.1.0':
+    resolution: {integrity: sha512-wts9uOeHQwtgJs3eFlRNjB4GgIng8ZILnxLsbz8Ce4su81v80ovBZwtheP9zNpDDbIoL+T0nmqSxu4R8Y3MC+A==}
 
-  '@peerweave/media@file:vendor/peerweave/peerweave-media-0.1.0.tgz':
-    resolution: {integrity: sha512-kcqsLTflBBb1ksFDlSiZajmiqLye3HtCmHbN7+oMLZFW41iaTpDQRfSaCurcAIhiKzP7fhi/1HekwdLeERvvvA==, tarball: file:vendor/peerweave/peerweave-media-0.1.0.tgz}
-    version: 0.1.0
+  '@peerweave/media@0.1.0':
+    resolution: {integrity: sha512-3qT4P2pnVhWs5+JYsNZStYgTwjQ8KAwyYAItpuMlIPzI3gGyBYrQlhVBlf+RArB4p8IcwY0LJZPXiitQ2lXTQw==}
 
-  '@peerweave/peer@file:vendor/peerweave/peerweave-peer-0.1.0.tgz':
-    resolution: {integrity: sha512-VnuHUcBrpeR2fBVd9eXPRwLexIRDf7krbtrKHCFltZaZInpQNpjw/qRM2m2j2ka+RpmAWLErK5CWTOXqYFrTHw==, tarball: file:vendor/peerweave/peerweave-peer-0.1.0.tgz}
-    version: 0.1.0
+  '@peerweave/peer@0.1.0':
+    resolution: {integrity: sha512-TXTZLYDX3TbXDINT9bFQ/7QpjijVRL4jdYmY54t36bJiik8282FRqkK82JdatbqjIpIPw2LtA2/H+Zg6c74qYQ==}
 
-  '@peerweave/signaling-websocket@file:vendor/peerweave/peerweave-signaling-websocket-0.1.0.tgz':
-    resolution: {integrity: sha512-0SLIMuSoz9N8mP68FagCJ6WifX+arqazyng3UpMU9zR5D0j57qquUrs34jhAYrI7bMakVBBEY/GuzMjq2g3RVw==, tarball: file:vendor/peerweave/peerweave-signaling-websocket-0.1.0.tgz}
-    version: 0.1.0
+  '@peerweave/signaling-websocket@0.1.0':
+    resolution: {integrity: sha512-SyEL42pSg2FXHfeV48evo6L5wbc18ZrqrfFOO356lRM3MdYyeGq64MKTcOEa4aH9C49Z3AdSkpNFoLp3/9HGAw==}
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
@@ -1091,17 +1081,17 @@ snapshots:
 
   '@oxc-project/types@0.163.0': {}
 
-  '@peerweave/call@file:vendor/peerweave/peerweave-call-0.1.0.tgz':
+  '@peerweave/call@0.1.0':
     dependencies:
-      '@peerweave/media': file:vendor/peerweave/peerweave-media-0.1.0.tgz
-      '@peerweave/peer': file:vendor/peerweave/peerweave-peer-0.1.0.tgz
+      '@peerweave/media': 0.1.0
+      '@peerweave/peer': 0.1.0
       xstate: 5.33.5
 
-  '@peerweave/media@file:vendor/peerweave/peerweave-media-0.1.0.tgz': {}
+  '@peerweave/media@0.1.0': {}
 
-  '@peerweave/peer@file:vendor/peerweave/peerweave-peer-0.1.0.tgz': {}
+  '@peerweave/peer@0.1.0': {}
 
-  '@peerweave/signaling-websocket@file:vendor/peerweave/peerweave-signaling-websocket-0.1.0.tgz': {}
+  '@peerweave/signaling-websocket@0.1.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     optional: true

@@ -28,8 +28,8 @@ issuing expiring ICE credentials, routing WSS, operating TURN and checking the r
 
 The framework repo owns library APIs, native contracts and one minimal vanilla video sample. This repo owns
 the richer app, operational policy, container images and infrastructure. The framework keeps
-one small vanilla TypeScript video example. This app consumes
-packaged public APIs and can build without a sibling framework checkout.
+one small vanilla TypeScript video example. This app installs
+Peerweave from npm and builds without a sibling framework checkout.
 
 ## What is included?
 
@@ -40,7 +40,6 @@ packaged public APIs and can build without a sibling framework checkout.
 | [`compose.yaml`](compose.yaml) | Prebuilt static-web and backend images; no published app ports |
 | [`compose.traefik.yaml`](compose.traefik.yaml) | HTTPS/WSS, ACME state, private BasicAuth and restricted Docker discovery |
 | [`compose.turn.yaml`](compose.turn.yaml) | Authenticated Coturn, TLS, relay restrictions and allocation/bandwidth limits |
-| `vendor/peerweave` | Reviewed private package archives with checksums and source provenance |
 | `tools`, `tests`, `docs` | Isolated checks, image builds, plans, architecture and operating guidance |
 
 This is a single-host, private-access reference. It does not include public signup, room discovery,
@@ -138,20 +137,21 @@ relay candidates. TURN checks exercise invalid/expired auth, blocked peers, TLS 
 Fixtures clean up their temporary Docker resources. Read [testing](docs/TESTING.md) and the
 [quality record](docs/QUALITY_SCORE.md) for coverage scope, screenshots and external acceptance gaps.
 
-## Updating Peerweave artifacts
+## Updating Peerweave
 
-The framework packages are unpublished previews. This repo includes versioned archives so a fresh
-clone remains reproducible. [The manifest](vendor/peerweave/manifest.json) records their source and SHA-256 hashes.
+The four `@peerweave/*` packages come from npm. `apps/web/package.json` pins exact versions and the
+lockfile records each package's hash, so a fresh clone stays reproducible. Dependabot proposes new
+releases together. To update by hand, read the
+[release notes](https://github.com/peerweavejs/peerweave/releases), change the versions in
+`apps/web/package.json`, then run:
 
 ```sh
-pnpm vendor:peerweave /absolute/path/to/peerweave
-pnpm install --frozen-lockfile
+pnpm install
 pnpm check
 ```
 
-The update command requires clean framework package sources, builds/packs public exports and updates
-dependency versions, overrides and the lockfile. Review that diff explicitly. Normal install/build
-never imports framework sources; npm publication remains a separate framework release decision.
+`pnpm check` fails if a version is not exact, if a package comes from anywhere but npm, or if two
+versions of one package are installed.
 
 ## Conventions and contributions
 
@@ -167,6 +167,6 @@ bugs and proposals. Report vulnerabilities privately using [SECURITY.md](SECURIT
 
 ## License
 
-Application source and vendored Peerweave packages are [MIT licensed](LICENSE). Fonts retain their
+Application source and the Peerweave packages are [MIT licensed](LICENSE). Fonts retain their
 OFL notices; external references and dependency licenses retain their owners' terms. See
 [third-party notices](THIRD_PARTY_NOTICES.md).

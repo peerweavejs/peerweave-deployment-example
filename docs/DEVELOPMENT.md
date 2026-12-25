@@ -8,11 +8,9 @@ Development uses one explicit local identity and the `hello` room. It does not i
 production identity provider. Production mode requires the proxy identity boundary and private
 room/secret files; it must not silently fall back to development access.
 
-The [vendor manifest](../vendor/peerweave/manifest.json) records package hashes and source revision.
-`pnpm vendor:peerweave /absolute/path/to/peerweave` builds/packs public artifacts, updates provenance
-and refreshes dependency versions, overrides and the lockfile. Package sources must be clean so
-the recorded revision identifies the snapshot. Review the archive/lockfile changes, then run all checks. Normal
-install/build never reads the framework checkout. Each repo has an independent lockfile and CI.
+Peerweave comes from npm at the exact versions in `apps/web/package.json`; see
+[updating Peerweave](../README.md#updating-peerweave). Install and build never read the framework
+checkout. Each repo has an independent lockfile and CI.
 
 Generated logs/screenshots go in `.artifacts`; secrets/certificates stay in ignored private
 paths. Use [testing](TESTING.md) for fast and full feedback loops.

@@ -1,9 +1,9 @@
 # Architecture
 
 This is an independent private-access application, not another framework workspace. It consumes the
-four Peerweave 0.1.0 package artifacts recorded in [vendor provenance](vendor/peerweave/manifest.json).
-No build, test or deployment requires the sibling framework checkout. Only the explicit vendor
-update command reads it. Installed package export boundaries are enforced by `pnpm check:repo`.
+four Peerweave packages from npm, each pinned to an exact version in `apps/web/package.json`.
+No build, test, update or deployment requires the sibling framework checkout. Exact pins, npm as the
+only source and installed package export boundaries are enforced by `pnpm check:repo`.
 
 ```mermaid
 flowchart LR
@@ -31,6 +31,6 @@ Coturn runs on the Linux host network. Traefik and the app share an external Doc
 Docker API discovery uses a separate restricted proxy network. Compose deploys images only.
 See the [ordered deployment guide](docs/webrtc-production.md) for shared-IP ports and packet flow.
 
-`tools` owns development lifecycle, isolated browser/Docker checks, package-artifact updates and
-repository invariants. `tests` verifies application boundaries rather than reimplementing library
+`tools` owns development lifecycle, isolated browser/Docker checks and repository
+invariants. `tests` verifies application boundaries rather than reimplementing library
 unit suites. `.artifacts` contains disposable logs/screenshots; no private runtime files are tracked.

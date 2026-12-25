@@ -5,7 +5,7 @@ and real-device acceptance remains external work; this is not an availability or
 
 | Area | Status | Observed evidence |
 | --- | --- | --- |
-| Consumer boundary | Verified locally | Four private 0.1.0 archives, SHA-256/source provenance, frozen install, no source aliases, explicit artifact refresh |
+| Consumer boundary | Verified locally | Four npm packages at exact versions, registry-only lockfile entries, verified signatures, frozen install, no source aliases |
 | Authorization | Verified locally | Missing identity, room membership, invalid Origin/header/method, bounded issuance/session and fail-closed configuration tests |
 | Browser app | Verified locally | All four built pages; denied ICE opens no signaling; native video/chat/hangup and exact accepted file bytes |
 | Edge/images | Verified locally | Two app images; actual supplied non-root Traefik; HTTPS/WSS, authenticated ICE, Docker API restrictions and repeatable ACME initialization |
@@ -100,3 +100,15 @@ two changes:
 The relay's memory of 64 past sessions per member has its own case, which fails for limits of 63 or
 65. All 44 unit/model/request cases, 17 browser cases, the built app smoke, the image build and both
 Docker deployment checks passed. The WebKit layout case was left to CI.
+
+## Peerweave from npm (2026-12-25)
+
+The app installs `@peerweave/*` 0.1.0 from npm, which replaces the checked-in archives described in
+earlier entries. All 44 unit/model/request cases, 17 browser cases, the built app smoke, the image
+build and both Docker deployment checks passed. The WebKit layout case was left to CI; its Chromium
+and Firefox parts passed. `pnpm audit` found no advisories and all 145 packages have verified registry
+signatures. Coverage: statements 98%, branches 94.3%, functions 97.5%, lines 100%.
+
+In a first run during an image build, two browser cases missed their one-second limit while connecting.
+Both then passed five times in a row on the old and the new packages, with overlapping times, and in
+the full rerun. No test or limit changed. See the [completed plan](exec-plans/completed/008-npm-packages.md).

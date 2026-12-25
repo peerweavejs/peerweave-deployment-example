@@ -21,8 +21,7 @@
     "test:deployment": "node tools/test-deployment.mjs",
     "test:turn:deployment": "node tools/test-turn-deployment.mjs",
     "check": "pnpm lint && pnpm check:repo && pnpm build && pnpm typecheck && pnpm test:coverage && pnpm test:e2e",
-    "build:images": "./tools/build-images.sh",
-    "vendor:peerweave": "node tools/vendor-peerweave.mjs"
+    "build:images": "./tools/build-images.sh"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

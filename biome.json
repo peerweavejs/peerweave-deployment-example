@@ -9,7 +9,6 @@
     "includes": [
       "**",
       "!pnpm-lock.yaml",
-      "!vendor",
       "!docs/references/openai-harness-engineer.md",
       "!deploy/traefik/dynamic/turn.yaml"
     ]

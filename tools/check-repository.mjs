@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
@@ -50,7 +49,7 @@ for (const path of files) {
         errors.push(`${path}: broken local link ${target}`);
     }
   }
-  if (/\.(ts|mjs)$/.test(path) && !path.endsWith("vendor-peerweave.mjs")) {
+  if (/\.(ts|mjs)$/.test(path)) {
     const source = readFileSync(path, "utf8");
     if (
       /from\s+["'][^"']*peerweave\/packages\//.test(source) ||
@@ -72,7 +71,6 @@ for (const path of files.filter((file) => /compose[^/]*\.yaml$/.test(file))) {
     `${path}: Compose deploys images only`,
   );
 }
-const provenance = JSON.parse(readFileSync(join(root, "vendor/peerweave/manifest.json"), "utf8"));
 const webManifest = JSON.parse(readFileSync(join(root, "apps/web/package.json"), "utf8"));
 const webTypes = JSON.parse(readFileSync(join(root, "apps/web/tsconfig.json"), "utf8"));
 assert.equal(
@@ -80,31 +78,33 @@ assert.equal(
   0,
   "Web typing must use installed package declarations",
 );
-for (const entry of provenance.packages) {
-  assert.ok(
-    entry.archive.endsWith(`-${entry.version}.tgz`),
-    `Archive/provenance version mismatch: ${entry.name}`,
+const pinned = ["peer", "media", "call", "signaling-websocket"].map((name) => {
+  const version = webManifest.dependencies[`@peerweave/${name}`];
+  assert.match(
+    version ?? "",
+    /^\d+\.\d+\.\d+(-[\w.]+)?$/,
+    `@peerweave/${name}: pin an exact npm version in apps/web/package.json`,
   );
-  // Dependabot downloads only the archives a package.json names, and needs them to update the lockfile.
-  assert.equal(
-    webManifest.dependencies[entry.name],
-    `file:../../vendor/peerweave/${entry.archive}`,
-    `Web dependency/provenance archive mismatch: ${entry.name}`,
+  return `@peerweave/${name}@${version}`;
+});
+const locked = [
+  ...readFileSync(join(root, "pnpm-lock.yaml"), "utf8").matchAll(
+    /^ {2}'(@peerweave\/[^']+)':\n {4}resolution: (.+)$/gm,
+  ),
+];
+assert.deepEqual(
+  locked.map(([, entry]) => entry).sort(),
+  pinned.toSorted(),
+  "The lockfile must hold one copy of each Peerweave package, at its pinned version",
+);
+// Registry entries hold only a hash; local files, links and other hosts also name their source.
+for (const [, entry, resolution] of locked)
+  assert.match(
+    resolution,
+    /^\{integrity: sha512-[^,}]+\}$/,
+    `${entry}: install from the npm registry`,
   );
-  assert.ok(
-    readFileSync(join(root, "pnpm-workspace.yaml"), "utf8").includes(
-      `'${entry.name}': file:vendor/peerweave/${entry.archive}`,
-    ),
-    `Missing vendored override: ${entry.name}`,
-  );
-  const bytes = readFileSync(join(root, "vendor/peerweave", entry.archive));
-  assert.equal(
-    createHash("sha256").update(bytes).digest("hex"),
-    entry.sha256,
-    `Vendor checksum mismatch: ${entry.archive}`,
-  );
-}
 if (errors.length) throw new Error(errors.join("\n"));
 console.log(
-  `Repository checks passed: ${provenance.packages.length} package artifacts, image-only Compose, local docs and consumer boundaries`,
+  `Repository checks passed: ${pinned.length} npm packages, image-only Compose, local docs and consumer boundaries`,
 );

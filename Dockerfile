@@ -6,7 +6,6 @@ FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28
 FROM node-base AS build
 WORKDIR /workspace
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY vendor ./vendor
 RUN npm install --global "$(node --print 'require("./package.json").packageManager')"
 RUN pnpm fetch
 COPY . .

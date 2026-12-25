@@ -1,7 +1,8 @@
 # Plans
 
-No active implementation remains. The [dependency refresh](exec-plans/completed/007-dependency-refresh.md)
-records the current pins and their review. The [relay departure fix](exec-plans/completed/006-relay-peer-departure.md)
+No active implementation remains. The [move to npm packages](exec-plans/completed/008-npm-packages.md)
+records how Peerweave is installed and checked. The
+[dependency refresh](exec-plans/completed/007-dependency-refresh.md) records the other pins and their review. The [relay departure fix](exec-plans/completed/006-relay-peer-departure.md)
 records the late-signal race and its evidence. The [Gyral 0.3.8 upgrade](exec-plans/completed/005-gyral-0.3.8.md)
 records the pin, the API migration and the render-skipping review; the
 [Gyral 0.3.7 upgrade](exec-plans/completed/004-gyral-0.3.7.md) records the one before. The [browser regression ownership plan](exec-plans/completed/003-browser-regressions.md)

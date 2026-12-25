@@ -1,8 +1,9 @@
 packages:
   - apps/*
 strictPeerDependencies: true
-overrides:
-  '@peerweave/peer': file:vendor/peerweave/peerweave-peer-0.1.0.tgz
-  '@peerweave/media': file:vendor/peerweave/peerweave-media-0.1.0.tgz
-  '@peerweave/call': file:vendor/peerweave/peerweave-call-0.1.0.tgz
-  '@peerweave/signaling-websocket': file:vendor/peerweave/peerweave-signaling-websocket-0.1.0.tgz
+minimumReleaseAgeExclude:
+  # Peerweave 0.1.0 was published on 2026-12-23; these entries can go after 2026-12-26.
+  - '@peerweave/call@0.1.0'
+  - '@peerweave/media@0.1.0'
+  - '@peerweave/peer@0.1.0'
+  - '@peerweave/signaling-websocket@0.1.0'

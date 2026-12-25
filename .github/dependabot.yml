@@ -1,6 +1,5 @@
 version: 2
 updates:
-  # Do not ignore @peerweave/*: Dependabot then skips the vendored archives and every update fails.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -14,6 +13,8 @@ updates:
         patterns: ["vitest", "@vitest/*"]
       gyral:
         patterns: ["@gyral/*"]
+      peerweave:
+        patterns: ["@peerweave/*"]
       # When Biome moves, update $schema in biome.json too.
       minor-and-patch:
         update-types: ["minor", "patch"]
