@@ -26,12 +26,12 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "playwright": "1.66.1",
     "typescript": "7.1.2",
-    "vite": "8.4.4",
+    "vite": "8.4.6",
     "vitest": "5.1.2"
   },
   "description": "A self-hosted Peerweave reference app with authenticated signaling, room authorization, short-lived TURN credentials, and Traefik/Coturn Docker Compose deployment.",
